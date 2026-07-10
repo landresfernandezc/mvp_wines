@@ -1,5 +1,7 @@
 # MVP - Monitoreo de precios de vinos en Costa Rica
 
+![Arquitectura - Base de Datos con Docker Compose y PostgreSQL](docs/arquitectura-postgres-docker-compose.png)
+
 ## Requisitos previos
 - Docker y Docker Compose instalados (no requiere ninguna otra dependencia ni licencia).
 
