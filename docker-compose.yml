@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: vinos_cr_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vinos_cr
+      POSTGRES_USER: vinos_user
+      POSTGRES_PASSWORD: vinos_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      # Los scripts en init/ se ejecutan automáticamente, en orden alfabético,
+      # solo la primera vez que se crea el volumen.
+      - ./init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vinos_user -d vinos_cr"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db_data:
